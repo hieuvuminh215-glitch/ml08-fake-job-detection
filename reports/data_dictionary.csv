@@ -1,0 +1,19 @@
+﻿column,dtype,non_null_count,missing_count,missing_percent,distinct_count,sample_values,description
+job_id,int64,17880,0,0.0,17880,1 | 2 | 3,Ma dinh danh tin; can can nhac loai khoi dac trung du bao.
+title,str,17880,0,0.0,11231,Marketing Intern | Customer Service - Cloud Video Production | Commissioning Machinery Assistant (CMA),Chuc danh cong viec.
+location,str,17534,346,1.94,3105,"US, NY, New York | NZ, , Auckland | US, IA, Wever",Dia diem tuyen dung.
+department,str,6333,11547,64.58,1337,Marketing | Success | Sales,Phong ban hoac bo phan tuyen dung.
+salary_range,str,2868,15012,83.96,874,20000-28000 | 100000-120000 | 120000-150000,Khoang luong duoc dang.
+company_profile,str,14572,3308,18.5,1709,"We're Food52, and we've created a groundbreaking and award-winning cooking site. We support, connect | 90 Seconds, the worlds Cloud Video Production Service.90 Seconds is the worlds Cloud Video Productio | Valor Services provides Workforce Solutions that meet the needs of companies across the Private Sect",Thong tin gioi thieu cong ty.
+description,str,17879,1,0.01,14801,"Food52, a fast-growing, James Beard Award-winning online food community and crowd-sourced and curate | Organised - Focused - Vibrant - Awesome!Do you have a passion for customer service? Slick typing ski | Our client, located in Houston, is actively seeking an experienced Commissioning Machinery Assistant",Mo ta cong viec va noi dung tin dang.
+requirements,str,15184,2696,15.08,11967,"Experience with content management systems a major plus (any blogging counts!)Familiar with the Food | What we expect from you:Your key responsibility will be to communicate with the client, 90 Seconds t | Implement pre-commissioning and commissioning procedures for rotary equipment.Execute all activities",Yeu cau doi voi ung vien.
+benefits,str,10668,7212,40.34,6204,"What you will get from usThrough being part of the 90 Seconds team you will gain:experience working  | Our culture is anything but corporate—we have a collaborative, creative environment; phone directori | Full Benefits Offered",Quyen loi duoc neu trong tin.
+telecommuting,int64,17880,0,0.0,2,0 | 1,Co de cap hinh thuc lam viec tu xa hay khong.
+has_company_logo,int64,17880,0,0.0,2,1 | 0,Tin co logo cong ty hay khong.
+has_questions,int64,17880,0,0.0,2,0 | 1,Tin co cau hoi sang loc hay khong.
+employment_type,str,14409,3471,19.41,5,Other | Full-time | Part-time,Loai hinh viec lam.
+required_experience,str,10830,7050,39.43,7,Internship | Not Applicable | Mid-Senior level,Muc kinh nghiem yeu cau.
+required_education,str,9775,8105,45.33,13,Bachelor's Degree | Master's Degree | High School or equivalent,Trinh do hoc van yeu cau.
+industry,str,12977,4903,27.42,131,Marketing and Advertising | Computer Software | Hospital & Health Care,Nganh nghe lien quan.
+function,str,11425,6455,36.1,37,Marketing | Customer Service | Sales,Nhom chuc nang cong viec.
+fraudulent,int64,17880,0,0.0,2,0 | 1,"Nhan muc tieu: 1 la tin bi gan nhan lua dao, 0 la tin that."

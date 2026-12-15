@@ -1,0 +1,23 @@
+# Dataset files: keep large data out of Git
+*.csv
+*.zip
+*.parquet
+
+# Allow the small, reproducible schema report
+!reports/data_dictionary.csv
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary and local outputs
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
