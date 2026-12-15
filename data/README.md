@@ -1,15 +1,16 @@
-# EMSCAD dataset
+# Hướng dẫn dữ liệu EMSCAD
 
-Du lieu goc Employment Scam Aegean Dataset (EMSCAD) do cac nha nghien cuu tai Dai hoc Aegean xay dung; ban `Real / Fake Job Posting Prediction` tren Kaggle do Shivam Bansal dang tai.
+Dữ liệu gốc Employment Scam Aegean Dataset (EMSCAD) được xây dựng tại Đại học Aegean. Bản **Real / Fake Job Posting Prediction** do Shivam Bansal đăng trên Kaggle.
 
-- Kaggle: https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction
-- Tep can tai: `fake_job_postings.csv` (tai truc tiep hoac giai nen goi tai ve).
-- Trang Kaggle ghi giay phep CC0. Hay kiem tra lai dieu khoan hien hanh tren trang dataset truoc khi tai phan phoi lai.
+- Trang tải: [Real / Fake Job Posting Prediction trên Kaggle](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction)
+- Tệp cần tải: `fake_job_postings.csv`.
+- Trang Kaggle hiện ghi giấy phép **CC0** cho bản dataset. Bài báo giới thiệu dataset có giấy phép CC BY 4.0; đây là hai tài nguyên và giấy phép riêng.
 
-## Cach dat file
-1. Dang nhap Kaggle va mo link dataset.
-2. Chon Download, giai nen neu can.
-3. Dat `fake_job_postings.csv` truc tiep trong thu muc `data/` nay.
-4. Khong dua CSV/ZIP vao Git; `.gitignore` da loai tru cac dinh dang nay. Ghi nguon va SHA-256 trong bao cao de co the doi chieu ban du lieu.
+## Cách tải và đặt tệp
 
-Du lieu khong co san trong repo. So luong tham khao theo de cuong: 17.880 tin, trong do 866 tin fraudulent; notebook se tinh lai tren tep ban thuc su tai.
+1. Đăng nhập Kaggle và mở trang dataset ở trên.
+2. Chọn **Download**; giải nén gói tải về nếu cần.
+3. Đặt `fake_job_postings.csv` trực tiếp trong thư mục `data/` này.
+4. Không đưa CSV hoặc ZIP dữ liệu lên Git. `.gitignore` đã chặn các định dạng này.
+
+Notebook sẽ kiểm tra SHA-256 và thống kê lại đúng phiên bản dữ liệu mà nhóm tải. Theo kiểm tra hiện tại, tệp có 17.880 tin tuyển dụng; trong đó 17.014 tin thật và 866 tin fraudulent.

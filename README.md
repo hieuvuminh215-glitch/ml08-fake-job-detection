@@ -1,17 +1,17 @@
-# ML08 - Phat hien tin tuyen dung lua dao
+# ML08 - Phát hiện tin tuyển dụng lừa đảo
 
-Do an Hoc may: phan loai tin tuyen dung that/gia tu noi dung van ban va sieu du lieu, su dung EMSCAD (`fake_job_postings.csv`). Nhom 2 thanh vien.
+Đồ án môn Học máy của nhóm 2 thành viên. Dự án sử dụng dữ liệu EMSCAD để phân loại tin tuyển dụng thật và tin có dấu hiệu lừa đảo từ văn bản và siêu dữ liệu.
 
-## Bat dau
-1. Cai Python 3.10 tro len va tao moi truong ao.
-2. Cai dependencies: `pip install -r requirements.txt`.
-3. Tai CSV theo huong dan tai `data/README.md` (khong commit du lieu).
-4. Mo va chay `notebooks/01_data_overview.ipynb` tu tren xuong duoi.
+## Bắt đầu
 
-Notebook tinh SHA-256, tom tat kich thuoc/loai du lieu/du lieu thieu/nhan va tao `reports/data_dictionary.csv`.
+1. Cài Python 3.10 trở lên.
+2. Cài thư viện: `pip install -r requirements.txt`.
+3. Tải `fake_job_postings.csv` theo hướng dẫn tại [data/README.md](data/README.md).
+4. Chạy notebook [01_data_overview.ipynb](notebooks/01_data_overview.ipynb).
 
-## Huong nghien cuu
-So sanh baseline luat va mo hinh van ban/bang; dac biet so sanh chia stratified ngau nhien voi chia theo nhom tin trung de kiem tra ro ri du lieu. Chi so uu tien theo de cuong: PR-AUC va Recall tai Precision >= 0.80.
+Notebook kiểm tra dữ liệu, tính SHA-256 và tạo bảng từ điển tại `reports/data_dictionary.csv`. File dữ liệu gốc không được đưa lên Git.
 
-## Bao cao
-Ban nhap Moc 1: `docs/draft_proposal_Moc1.md`.
+## Tài liệu
+
+- [Đề xuất Mốc 1](docs/draft_proposal_Moc1.md)
+- [Bài báo gốc EMSCAD](docs/EMSCAD_original_paper.pdf)
