@@ -1,0 +1,24 @@
+{
+  "model": "LinearSVM_C3",
+  "features": "TF-IDF 1-2gram + manual 17 features + table features",
+  "trainval_rows": 14304,
+  "test_rows": 3576,
+  "test_fraudulent_rows": 173,
+  "threshold": 0.11019450160708466,
+  "review_threshold": -0.22991086036216501,
+  "tier_counts_test": {
+    "duyet_tu_dong": 3395,
+    "kiem_tra_thu_cong": 50,
+    "chan": 131
+  },
+  "test_pr_auc": 0.8137360659828664,
+  "test_precision": 0.8854961832061069,
+  "test_recall": 0.6705202312138728,
+  "confusion_matrix": {
+    "TP": 116,
+    "FP": 15,
+    "TN": 3388,
+    "FN": 57
+  },
+  "model_path": "C:\\ml08-fake-job-detection\\reports\\models\\ml08_linear_svm.joblib"
+}
