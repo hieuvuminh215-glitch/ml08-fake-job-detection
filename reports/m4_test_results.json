@@ -1,6 +1,7 @@
 {
   "model": "LinearSVM_C3",
   "features": "TF-IDF 1-2gram + manual 17 features + table features",
+  "data_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
   "trainval_rows": 14304,
   "test_rows": 3576,
   "test_fraudulent_rows": 173,

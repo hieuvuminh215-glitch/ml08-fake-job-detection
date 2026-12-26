@@ -1,0 +1,11 @@
+job_id,title,group_id,cue_count,changed_patterns,changed_pattern_count,score_before,score_after,score_change,decision_before,decision_after
+17829,Sales Associate,4561,2,\bno experience(?: required)?\b; \bwork from home\b,2,1.229927332583654,0.7079757394944795,-0.5219515930891745,chặn,chặn
+15150,URGENT Full & Part Time Workers Needed.,3434,2,\bno experience(?: required)?\b; \burgent\b|\bimmediately\b|\basap\b,4,1.1803770448770186,0.6796288260176884,-0.5007482188593302,chặn,chặn
+17664,Cash In Hand Job (Urgent Staff Required),4438,2,\bno experience(?: required)?\b; \burgent\b|\bimmediately\b|\basap\b,3,0.8666084193688404,0.5928689070687494,-0.27373951230009097,chặn,chặn
+17769,No Scams--Legitimate Work From Home Jobs,4508,2,\bno experience(?: required)?\b; \bwork from home\b,2,-0.243410925618879,-0.5807898677567906,-0.33737894213791164,không chặn,không chặn
+3195,Home Based Payroll Typist/Data Entry Clerks Positions Available,4532,1,\bhome[- ]based\b; \bno experience(?: required)?\b,2,0.9800724758800934,0.6458777041343817,-0.33419477174571166,chặn,chặn
+17533,Typist / Data Processing Clerical,4466,1,\bwork from home\b,1,0.8757150857204259,0.5429518491047833,-0.33276323661564255,chặn,chặn
+14155,Home  Based Typist/ Data Entry Clerk,3174,1,\bno experience(?: required)?\b,1,0.6190678324238725,0.2912834868776246,-0.3277843455462479,chặn,chặn
+3275,Urgent Requirement : Senior Exchange & Active Directory Systems Administrator for Qatar.,1328,1,\burgent\b|\bimmediately\b|\basap\b,1,0.5765398714490699,0.2030183834218653,-0.37352148802720464,chặn,chặn
+17584,Online Typist From Home,4543,1,\bwork from home\b,2,0.5036041910034776,0.0844390061341691,-0.41916518486930854,chặn,không chặn
+5419,sales Associate,1285,1,\bno experience(?: required)?\b,1,0.41805104024597495,0.2546954161788728,-0.16335562406710213,chặn,chặn

@@ -1,6 +1,11 @@
 import pandas as pd
 
-from src.ml08_pipeline import table_features, manual_features, clean_text
+from src.ml08_pipeline import (
+    clean_text,
+    manual_features,
+    normalize_postings,
+    table_features,
+)
 
 
 def test_clean_text_removes_html_and_normalizes_spaces():
@@ -44,3 +49,12 @@ def test_table_features_keep_missing_flags():
     assert numeric.loc[0, "miss_department"] == 1
     assert numeric.loc[0, "salary_valid"] == 1
     assert categorical.loc[0, "country"] == "US"
+
+
+def test_normalize_postings_fills_columns_missing_from_user_csv():
+    normalized = normalize_postings(pd.DataFrame([{"title": "Assistant"}]))
+    assert normalized.loc[0, "title"] == "Assistant"
+    assert normalized.loc[0, "company_profile"] == ""
+    assert normalized.loc[0, "has_company_logo"] == 0
+    _, categorical = table_features(pd.DataFrame([{"title": "Assistant"}]))
+    assert categorical.loc[0, "employment_type"] == "(trống)"

@@ -3,8 +3,9 @@
 *.zip
 *.parquet
 
-# Allow the small, reproducible schema report
+# Allow small, reproducible reports
 !reports/data_dictionary.csv
+!reports/m4_camouflage_stress_test.csv
 
 # Python environments and caches
 .venv/

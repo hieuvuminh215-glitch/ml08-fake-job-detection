@@ -1,6 +1,5 @@
 import json
-import pickle
-import re
+import hashlib
 import sys
 from pathlib import Path
 
@@ -13,6 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.ml08_pipeline import predict_scores, train_svm
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def main():
@@ -28,65 +35,54 @@ def main():
     test_idx = split["test_idx"]
     groups = split["groups"]
 
-    trainval_df = df.iloc[trainval_idx]
-    test_df = df.iloc[test_idx]
-    assert not set(groups[trainval_idx]) & set(groups[test_idx])
+    expected_hash = sha256_file(data_path)
+    validation_path = ROOT / "reports" / "m4_validation_oof.npz"
+    if not validation_path.exists():
+        raise FileNotFoundError(
+            f"Missing {validation_path.name}. Run notebooks/02_models.ipynb, "
+            "then src/export_validation_oof.py before training the final model."
+        )
+    with np.load(validation_path) as validation:
+        if str(validation["data_sha256"]) != expected_hash:
+            raise ValueError("Validation scores were created from a different dataset file.")
+        if not np.array_equal(validation["trainval_idx"], trainval_idx):
+            raise ValueError("Validation scores do not match the frozen trainval split.")
+        trainval_oof_scores = validation["scores"].astype(np.float64)
+    if len(trainval_oof_scores) != len(trainval_idx):
+        raise ValueError("Validation score count does not match the frozen trainval split.")
+    if len(df) != len(groups):
+        raise ValueError("Frozen split indices do not match the dataset row count.")
 
-    artifact = train_svm(df, trainval_idx)
-    test_scores = predict_scores(test_df, artifact)
-    test_labels = test_df["fraudulent"].values
-
-    # Recover the grouped validation OOF scores and choose the threshold only from trainval.
-    notebook = json.loads(
-        (ROOT / "notebooks" / "02_models.ipynb").read_text(encoding="utf-8")
-    )
-    split_source = "".join(notebook["cells"][4]["source"])
-
-    def decode_fold(name):
-        match = re.search(rf'{name}\s*=\s*"([0-9]+)"', split_source)
-        if not match:
-            raise RuntimeError(f"Could not recover {name} from notebook 02_models.ipynb.")
-        return np.frombuffer(match.group(1).encode(), dtype=np.uint8).astype(int) - 48
-
-    outer = decode_fold("OUTER")
-    cv_group = decode_fold("CV_GROUP")
-    oof_scores = np.full(len(df), np.nan)
-    cache_dir = ROOT / "notebooks" / "cache"
-    for fold in range(5):
-        cache_file = cache_dir / f"group_{fold}.pkl"
-        if not cache_file.exists():
-            raise RuntimeError(
-                f"Missing validation cache {cache_file.name}. Run notebook 02_models.ipynb fully first."
-            )
-        with open(cache_file, "rb") as handle:
-            fold_result = pickle.load(handle)
-        validation_idx = np.where((outer == 0) & (cv_group == fold))[0]
-        oof_scores[validation_idx] = fold_result["SVM_C3"]
-
-    trainval_oof_idx = trainval_idx[np.isfinite(oof_scores[trainval_idx])]
-    trainval_oof_scores = oof_scores[trainval_oof_idx]
-    trainval_oof_labels = df.iloc[trainval_oof_idx]["fraudulent"].values
+    trainval_oof_labels = df.iloc[trainval_idx]["fraudulent"].values
     precision, recall, thresholds = precision_recall_curve(
         trainval_oof_labels, trainval_oof_scores
     )
     eligible = np.flatnonzero(precision[:-1] >= 0.80)
     if eligible.size:
         selected = eligible[np.argmax(recall[:-1][eligible])]
-        threshold = float(thresholds[selected])
+        block_threshold = float(thresholds[selected])
     else:
-        threshold = float(thresholds.max())
-    artifact["threshold"] = threshold
+        block_threshold = float(thresholds.max())
 
-    # A lower validation threshold creates a review stream, while the higher
-    # threshold requires precision of at least 80 percent for automatic blocking.
     eligible_review = np.flatnonzero(precision[:-1] >= 0.50)
     if eligible_review.size:
         selected_review = eligible_review[np.argmax(recall[:-1][eligible_review])]
         review_threshold = float(thresholds[selected_review])
     else:
-        review_threshold = threshold
-    review_threshold = min(float(review_threshold), float(threshold))
-    threshold = max(float(review_threshold), float(threshold))
+        review_threshold = block_threshold
+    review_threshold = min(review_threshold, block_threshold)
+    block_threshold = max(review_threshold, block_threshold)
+
+    test_df = df.iloc[test_idx]
+    if set(groups[trainval_idx]) & set(groups[test_idx]):
+        raise ValueError("A duplicate group appears in both trainval and test.")
+
+    artifact = train_svm(df, trainval_idx)
+    artifact["data_sha256"] = expected_hash
+    test_scores = predict_scores(test_df, artifact)
+    test_labels = test_df["fraudulent"].values
+    threshold = block_threshold
+    artifact["threshold"] = threshold
     artifact["review_threshold"] = review_threshold
     artifact["block_threshold"] = threshold
 
@@ -134,6 +130,7 @@ def main():
     summary = {
         "model": "LinearSVM_C3",
         "features": "TF-IDF 1-2gram + manual 17 features + table features",
+        "data_sha256": expected_hash,
         "trainval_rows": int(len(trainval_idx)),
         "test_rows": int(len(test_idx)),
         "test_fraudulent_rows": int(test_labels.sum()),

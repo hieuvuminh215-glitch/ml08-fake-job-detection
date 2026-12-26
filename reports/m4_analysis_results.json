@@ -1,0 +1,19 @@
+{
+  "false_negative_count": 57,
+  "false_positive_count": 15,
+  "reviewed_false_negative_count": 20,
+  "reviewed_false_positive_count": 15,
+  "false_negative_without_logo": 15,
+  "false_negative_without_questions": 16,
+  "false_negative_missing_company_profile": 12,
+  "false_positive_missing_salary": 12,
+  "false_positive_missing_department": 8,
+  "false_positive_missing_company_profile": 6,
+  "most_repeated_false_positive_profile_count": 8,
+  "camouflage_unique_groups": 10,
+  "camouflage_mean_score_before": 0.7006552367933547,
+  "camouflage_mean_score_after": 0.34219494506758236,
+  "camouflage_mean_score_change": -0.35846029172577254,
+  "camouflage_still_blocked": 8,
+  "camouflage_sample_count": 10
+}

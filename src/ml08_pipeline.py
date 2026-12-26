@@ -1,6 +1,5 @@
 import html
 import re
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -33,6 +32,26 @@ CAT_COLS = [
     "industry",
     "function",
 ]
+TEXT_DEFAULTS = {
+    "title": "",
+    "company_profile": "",
+    "description": "",
+    "requirements": "",
+    "benefits": "",
+    "location": "",
+    "department": "",
+    "salary_range": "",
+    "employment_type": "",
+    "required_experience": "",
+    "required_education": "",
+    "industry": "",
+    "function": "",
+}
+BINARY_DEFAULTS = {
+    "telecommuting": 0,
+    "has_company_logo": 0,
+    "has_questions": 0,
+}
 
 _TAG = re.compile(r"<[^>]+>")
 _SPACE = re.compile(r"\s+")
@@ -52,12 +71,26 @@ def clean_text(value):
     return _SPACE.sub(" ", value).strip().lower()
 
 
+def normalize_postings(df):
+    normalized = df.copy()
+    for column, default in TEXT_DEFAULTS.items():
+        if column not in normalized:
+            normalized[column] = default
+        normalized[column] = normalized[column].fillna(default).astype(str)
+    for column, default in BINARY_DEFAULTS.items():
+        if column not in normalized:
+            normalized[column] = default
+        normalized[column] = pd.to_numeric(normalized[column], errors="coerce").fillna(default).astype(int)
+    return normalized
+
+
 def combined_text(df):
-    return df[TEXT_COLS].fillna("").agg(" ".join, axis=1).map(clean_text)
+    normalized = normalize_postings(df)
+    return normalized[TEXT_COLS].agg(" ".join, axis=1).map(clean_text)
 
 
 def manual_features(df):
-    raw = df[TEXT_COLS].fillna("")
+    raw = normalize_postings(df)[TEXT_COLS]
 
     def strip_text(value):
         value = html.unescape(_TAG.sub(" ", value))
@@ -109,6 +142,7 @@ def empty_series(series):
 
 
 def table_features(df):
+    df = normalize_postings(df)
     numeric = pd.DataFrame(index=df.index)
     for column in MISS_FIELDS:
         numeric[f"miss_{column}"] = empty_series(df[column])
@@ -124,12 +158,14 @@ def table_features(df):
     categorical["country"] = df["location"].fillna("").str.split(",").str[0].str.strip()
     categorical["country"] = categorical["country"].replace("", "(trống)").fillna("(trống)")
     for column in ["employment_type", "required_experience", "required_education", "industry", "function"]:
-        categorical[column] = df[column].fillna("(trống)").astype(str)
+        categorical[column] = (
+            df[column].replace("", np.nan).fillna("(trống)").astype(str)
+        )
     return numeric, categorical
 
 
 def fit_feature_artifact(df, train_idx):
-    train_df = df.iloc[train_idx]
+    df = normalize_postings(df)
     text = combined_text(df)
 
     tfidf = TfidfVectorizer(
@@ -172,6 +208,7 @@ def fit_feature_artifact(df, train_idx):
 
 
 def transform_features(df, artifact):
+    df = normalize_postings(df)
     text_matrix = artifact["tfidf"].transform(combined_text(df))
 
     manual_matrix = artifact["manual_scaler"].transform(manual_features(df))
@@ -208,3 +245,30 @@ def train_svm(df, train_idx):
 def predict_scores(df, artifact):
     features = transform_features(df, artifact)
     return artifact["model"].decision_function(features)
+
+
+def explain_text_contributions(df, artifact, top_n=8):
+    normalized = normalize_postings(df)
+    vectorizer = artifact["tfidf"]
+    text_matrix = vectorizer.transform(combined_text(normalized))
+    coefficients = artifact["model"].coef_[0][: text_matrix.shape[1]]
+    feature_names = vectorizer.get_feature_names_out()
+    explanations = []
+
+    for row_index in range(text_matrix.shape[0]):
+        contribution = text_matrix[row_index].multiply(coefficients).tocoo()
+        positive_order = np.argsort(contribution.data)[::-1]
+        negative_order = np.argsort(contribution.data)
+        positive = [
+            (str(feature_names[contribution.col[index]]), float(contribution.data[index]))
+            for index in positive_order[:top_n]
+            if contribution.data[index] > 0
+        ]
+        negative = [
+            (str(feature_names[contribution.col[index]]), float(contribution.data[index]))
+            for index in negative_order[:top_n]
+            if contribution.data[index] < 0
+        ]
+        explanations.append({"positive": positive, "negative": negative})
+
+    return explanations
